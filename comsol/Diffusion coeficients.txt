@@ -1,0 +1,49 @@
+"" domflux.c_nx tds.dflux_c_nx*tds.d mol/(m·s) "Domain flux, x-component" "Domain 1" ""
+"" domflux.c_ny tds.dflux_c_ny*tds.d mol/(m·s) "Domain flux, y-component" "Domain 1" ""
+"" tds.ndflux_c_n tds.bndFlux_c_n mol/(m²·s) "Normal diffusive flux" "Boundaries 1–4" ""
+"" tds.ncflux_c_n tds.cflux_c_nx*tds.nxc+tds.cflux_c_ny*tds.nyc+tds.cflux_c_nz*tds.nzc mol/(m²·s) "Normal convective flux" "Boundaries 1–4" ""
+"" tds.ntflux_c_n tds.bndFlux_c_n+tds.cflux_c_nx*tds.nxc+tds.cflux_c_ny*tds.nyc+tds.cflux_c_nz*tds.nzc mol/(m²·s) "Normal total flux" "Boundaries 1–4" ""
+"" tds.u model.input.u1 m/s "Velocity field, x-component" "Domain 1" Meta
+"" tds.v model.input.u2 m/s "Velocity field, y-component" "Domain 1" Meta
+"" tds.w model.input.u3 m/s "Velocity field, z-component" "Domain 1" Meta
+"" tds.DF_c_nxx 1.0E-9[m^2/s] m²/s "Fluid diffusion coefficient, xx-component" "Domain 1" ""
+"" tds.DF_c_nyx 0 m²/s "Fluid diffusion coefficient, yx-component" "Domain 1" ""
+"" tds.DF_c_nzx 0 m²/s "Fluid diffusion coefficient, zx-component" "Domain 1" ""
+"" tds.DF_c_nxy 0 m²/s "Fluid diffusion coefficient, xy-component" "Domain 1" ""
+"" tds.DF_c_nyy 1.0E-9[m^2/s] m²/s "Fluid diffusion coefficient, yy-component" "Domain 1" ""
+"" tds.DF_c_nzy 0 m²/s "Fluid diffusion coefficient, zy-component" "Domain 1" ""
+"" tds.DF_c_nxz 0 m²/s "Fluid diffusion coefficient, xz-component" "Domain 1" ""
+"" tds.DF_c_nyz 0 m²/s "Fluid diffusion coefficient, yz-component" "Domain 1" ""
+"" tds.DF_c_nzz 1.0E-9[m^2/s] m²/s "Fluid diffusion coefficient, zz-component" "Domain 1" ""
+"" tds.D_c_nxx tds.DF_c_nxx+tds.DiT_c_n m²/s "Diffusion coefficient, xx-component" "Domain 1" + operation
+"" tds.D_c_nyx tds.DF_c_nyx m²/s "Diffusion coefficient, yx-component" "Domain 1" + operation
+"" tds.D_c_nzx tds.DF_c_nzx m²/s "Diffusion coefficient, zx-component" "Domain 1" + operation
+"" tds.D_c_nxy tds.DF_c_nxy m²/s "Diffusion coefficient, xy-component" "Domain 1" + operation
+"" tds.D_c_nyy tds.DF_c_nyy+tds.DiT_c_n m²/s "Diffusion coefficient, yy-component" "Domain 1" + operation
+"" tds.D_c_nzy tds.DF_c_nzy m²/s "Diffusion coefficient, zy-component" "Domain 1" + operation
+"" tds.D_c_nxz tds.DF_c_nxz m²/s "Diffusion coefficient, xz-component" "Domain 1" + operation
+"" tds.D_c_nyz tds.DF_c_nyz m²/s "Diffusion coefficient, yz-component" "Domain 1" + operation
+"" tds.D_c_nzz tds.DF_c_nzz+tds.DiT_c_n m²/s "Diffusion coefficient, zz-component" "Domain 1" + operation
+"" tds.Dav_c_n 0.5*(tds.D_c_nxx+tds.D_c_nyy) m²/s "Average diffusion coefficient" "Domain 1" ""
+"" tds.tflux_c_nx tds.dflux_c_nx+tds.cflux_c_nx mol/(m²·s) "Total flux, x-component" "Domain 1" + operation
+"" tds.tflux_c_ny tds.dflux_c_ny+tds.cflux_c_ny mol/(m²·s) "Total flux, y-component" "Domain 1" + operation
+"" tds.tflux_c_nz tds.dflux_c_nz+tds.cflux_c_nz mol/(m²·s) "Total flux, z-component" "Domain 1" + operation
+"" tds.dfluxMag_c_n sqrt(tds.dflux_c_nx^2+tds.dflux_c_ny^2+tds.dflux_c_nz^2) mol/(m²·s) "Diffusive flux magnitude" "Domain 1" ""
+"" tds.tfluxMag_c_n sqrt(tds.tflux_c_nx^2+tds.tflux_c_ny^2+tds.tflux_c_nz^2) mol/(m²·s) "Total flux magnitude" "Domain 1" ""
+"" tds.dpflux_c_nx 0 mol/(m²·s) "Dispersive flux, x-component" "Domain 1" ""
+"" tds.dpflux_c_ny 0 mol/(m²·s) "Dispersive flux, y-component" "Domain 1" ""
+"" tds.dpflux_c_nz 0 mol/(m²·s) "Dispersive flux, z-component" "Domain 1" ""
+"" tds.c_n_material c_n*spatial.detF mol/m³ Concentration "Domain 1" ""
+"" tds.dflux_c_nx -tds.D_c_nxx*c_nx-tds.D_c_nxy*c_ny mol/(m²·s) "Diffusive flux, x-component" "Domain 1" + operation
+"" tds.dflux_c_ny -tds.D_c_nyx*c_nx-tds.D_c_nyy*c_ny mol/(m²·s) "Diffusive flux, y-component" "Domain 1" + operation
+"" tds.dflux_c_nz -tds.D_c_nzx*c_nx-tds.D_c_nzy*c_ny mol/(m²·s) "Diffusive flux, z-component" "Domain 1" + operation
+"" tds.grad_c_nx c_nx mol/m⁴ "Concentration gradient, x-component" "Domain 1" ""
+"" tds.grad_c_ny c_ny mol/m⁴ "Concentration gradient, y-component" "Domain 1" ""
+"" tds.grad_c_nz 0 mol/m⁴ "Concentration gradient, z-component" "Domain 1" ""
+"" tds.cflux_c_nx c_n*tds.u mol/(m²·s) "Convective flux, x-component" "Domain 1" ""
+"" tds.cflux_c_ny c_n*tds.v mol/(m²·s) "Convective flux, y-component" "Domain 1" ""
+"" tds.cflux_c_nz c_n*tds.w mol/(m²·s) "Convective flux, z-component" "Domain 1" ""
+"" tds.cfluxMag_c_n sqrt(tds.cflux_c_nx^2+tds.cflux_c_ny^2+tds.cflux_c_nz^2) mol/(m²·s) "Convective flux magnitude" "Domain 1" ""
+"" tds.bndFlux_c_n -dflux_spatial(c_n)/tds.d mol/(m²·s) "Boundary flux" "Boundaries 1–4" Meta
+"" tds.Rlin_c_n 0 1/s "Linear source term coefficient" "Domain 1" + operation
+"" tds.Res_c_n tds.u*c_nx+tds.v*c_ny-c_n*tds.Rlin_c_n-tds.R_c_n mol/(m³·s) "Equation residual" "Domain 1" ""
